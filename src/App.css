@@ -1,38 +1,397 @@
-.App {
-  text-align: center;
+/* ========= Base ========= */
+:root {
+  --green: #2f8f1f;
+  --text: #1b1b1b;
+  --link: #0b5dd7;
+  --panel: #eef4ff;
+  --border: #cfe8ff;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: #f6f7f9;
+  overflow-x: hidden; /* no sideways scroll */
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.page {
+  display: grid;
+  place-items: start center;
+  padding: 16px;
+  padding-top: calc(16px + env(safe-area-inset-top));
+  padding-right: calc(16px + env(safe-area-inset-right));
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  padding-left: calc(16px + env(safe-area-inset-left));
+}
+
+.card {
+  width: min(100%, 640px);
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  margin: 0 auto;
+}
+
+.title {
+  margin: 0 0 10px 0;
+  color: var(--green);
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* ========= Chapter lists ========= */
+.topics {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.topics li {
   display: flex;
-  flex-direction: column;
+  gap: 10px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.topics li:last-child {
+  border-bottom: 0;
+}
+.code {
+  font-weight: 700;
+  color: #2b2b2b;
+  min-width: 3.2rem;
+}
+.topics .topic-link,
+.topics a.topic-link,
+.topics a.topic-link:visited {
+  color: var(--link);
+}
+
+/* ========= Question header ========= */
+.q-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.q-title {
+  margin: 0;
+}
+.icon-btn {
+  border: 0;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* ========= Image / Frame panel ========= */
+.imagePanel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 220px;
+  margin: 8px 0 16px;
+  padding: 12px;
+  border: 2px solid #e7f1ff;
+  border-radius: 12px;
+  background: #fff;
+}
+.imagePanel img,
+.imagePanel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+}
+
+/* ========= Two-image options ========= */
+.optionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0 20px;
+}
+.option {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  cursor: pointer;
+  transition: box-shadow 0.15s, border-color 0.15s, transform 0.05s;
+}
+.option:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.option.selected {
+  outline: 3px solid #69a7ff;
+}
+.option.correct {
+  border-color: #27ae60;
+}
+.option.wrong {
+  border-color: #e74c3c;
+}
+
+/* ========= Text option boxes (single-image questions) ========= */
+.boxRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.boxOption {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+.boxOption:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.boxOption.selected {
+  outline: 3px solid #69a7ff;
+}
+.boxOption.correct {
+  border-color: #27ae60;
+}
+.boxOption.wrong {
+  border-color: #e74c3c;
+}
+
+/* ========= Buttons & feedback ========= */
+.submitBtn,
+.primaryBtn,
+.secondaryBtn {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.submitBtn,
+.primaryBtn {
+  background: #36a420;
+  color: #fff;
+}
+.submitBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.secondaryBtn {
+  background: #eef2f7;
+  color: #333;
+}
+.feedbackRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+.ok {
+  color: #1f9d55;
+  font-weight: 600;
+}
+.bad {
+  color: #c0392b;
+  font-weight: 600;
+}
+
+.footerLinks {
+  margin-top: 16px;
+}
+
+/* ========= Click-to-count items ========= */
+.countRow {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 8px 0 14px;
+}
+.countItem {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  cursor: pointer;
+  transition: transform 0.06s, filter 0.15s, box-shadow 0.15s;
+}
+.countItem:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.countItem:active {
+  transform: scale(0.98);
+}
+.countItem.counted {
+  filter: grayscale(0.35) opacity(0.85);
+}
+
+/* ========= Ten-frame build controls ========= */
+.actionRow {
+  display: flex;
+  gap: 16px;
+  margin: 10px 0 14px;
+}
+.actionCard {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  border-radius: 12px;
+  padding: 12px 16px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.06s, box-shadow 0.15s, filter 0.15s;
+}
+.actionCard .bigN {
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1;
+}
+.actionCard.add {
+  background: #2aa7ff;
+  border-color: #1a86de;
+}
+.actionCard.add .bigN {
+  color: #fff !important;
+}
+.actionCard.remove {
+  background: #dff2b8;
+  border-color: #b8df77;
+  color: #2b5300;
+}
+.actionCard.remove .bigN {
+  color: #2b5300 !important;
+}
+.actionCard:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  transform: translateY(-1px);
+}
+.actionCard:active {
+  transform: translateY(0);
+}
+.actionCard:disabled {
+  opacity: 0.45;
+  filter: grayscale(8%);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ========= Number bubbles (works up to 10) ========= */
+.numStrip {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px #d6e7ff;
+  flex-wrap: wrap;
+  justify-content: center; /* wrap for 6–10 */
+}
+.numPill {
+  width: 64px;
+  height: 64px;
+  border: 0;
+  border-radius: 999px;
+  background: #5b7cff;
+  color: #fff;
+  font-weight: 800;
+  font-size: 22px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: transform 0.06s, filter 0.15s, box-shadow 0.15s;
+}
+.numPill:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+.numPill:active {
+  transform: translateY(0);
+}
+.numPill.selected {
+  outline: 3px solid #69a7ff;
+}
+.numPill.correct {
+  background: #27ae60;
+}
+.numPill.wrong {
+  background: #e74c3c;
 }
 
-.App-link {
-  color: #61dafb;
+/* Auto-shrink when there are many options
+   (set data-count on .numStrip via React; see step 2) */
+.numStrip[data-count="6"] .numPill {
+  width: 60px;
+  height: 60px;
+  font-size: 21px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.numStrip[data-count="7"] .numPill,
+.numStrip[data-count="8"] .numPill {
+  width: 56px;
+  height: 56px;
+  font-size: 20px;
+}
+
+.numStrip[data-count="9"] .numPill,
+.numStrip[data-count="10"] .numPill {
+  width: 50px;
+  height: 50px;
+  font-size: 18px;
+}
+
+/* ========= Mobile tweaks ========= */
+@media (max-width: 600px) {
+  .card {
+    padding: 16px;
+    border-radius: 12px;
   }
-  to {
-    transform: rotate(360deg);
+  .optionGrid {
+    grid-template-columns: 1fr;
+  } /* stack */
+  .submitBtn,
+  .primaryBtn,
+  .secondaryBtn {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+@media (max-width: 480px) {
+  .q-title {
+    font-size: 1.2rem;
+    line-height: 1.25;
+  }
+  .actionRow {
+    flex-wrap: wrap;
+  }
+  .actionCard {
+    flex: 1 1 140px;
+    justify-content: center;
   }
 }

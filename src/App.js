@@ -1,25 +1,37 @@
-import logo from './logo.svg';
-import './App.css';
-
-function App() {
+import { Routes, Route, Navigate } from "react-router-dom";
+import ChapterPage from "./pages/ChapterPage";
+import Topic from "./pages/Topic";
+import PracticeTopic from "./pages/PracticeTopic";
+import PracticeCountTopic from "./pages/PracticeCountTopic";
+import PracticeCount5Topic from "./pages/PracticeCount5Topic";
+import PracticeCount10Topic from "./pages/PracticeCount10Topic";
+import PracticeCompareTopic from "./pages/PracticeCompareTopic";
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Routes>
+      <Route path="/" element={<Navigate to="/shapes" replace />} />
+      <Route path="/shapes" element={<ChapterPage />} />
+      <Route path="/shapes/:id" element={<Topic />} />
+
+      {/* Generic per-topic practice runner */}
+      <Route path="/practice/:topicId/:n" element={<PracticeTopic />} />
+      <Route
+        path="/practice-count/:topicId/:n"
+        element={<PracticeCountTopic />}
+      />
+      <Route
+        path="/practice-count5/:topicId/:n"
+        element={<PracticeCount5Topic />}
+      />
+      <Route
+        path="/practice-count10/:topicId/:n"
+        element={<PracticeCount10Topic />}
+      />
+      <Route
+        path="/practice-compare/:topicId/:n"
+        element={<PracticeCompareTopic />}
+      />
+      <Route path="*" element={<Navigate to="/shapes" replace />} />
+    </Routes>
   );
 }
-
-export default App;

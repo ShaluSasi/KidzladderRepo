@@ -1,23 +1,56 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
-/.pnp
+# --- Node / React ---
+node_modules/
+.pnp/
 .pnp.js
+coverage/
+build/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json.#*
+yarn.lock.#*
 
-# testing
-/coverage
-
-# production
-/build
-
-# misc
-.DS_Store
+# --- Env files ---
+.env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+# keep a template
+!.env.example
 
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# --- OS / Editors ---
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# --- Capacitor / Android ---
+# Keep android/ in git, ignore generated stuff
+android/.gradle/
+android/.idea/
+android/local.properties
+android/captures/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/
+android/app/release/
+android/app/debug/
+# Keystores (never commit)
+*.keystore
+*.jks
+*.keystore.properties
+
+# --- Capacitor / iOS (optional; if you add iOS later) ---
+ios/DerivedData/
+ios/build/
+ios/App/build/
+ios/App/Pods/
+*.xcworkspace/xcuserdata/
+*.xcuserstate
+
+# --- Testing / coverage tools (if used) ---
+.coverage/
+nyc_output/
